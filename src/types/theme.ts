@@ -1,0 +1,32 @@
+export type AppTheme = {
+  id: string;
+  name: string;
+  description: string;
+  colors: {
+    background: string;
+    foreground: string;
+    sidebar: string;
+    sidebarForeground: string;
+    primary: string;
+    primaryForeground: string;
+    secondary: string;
+    secondaryForeground: string;
+    accent: string;
+    accentForeground: string;
+    card: string;
+    cardForeground: string;
+    border: string;
+    muted: string;
+    mutedForeground: string;
+    success: string;
+    warning: string;
+    danger: string;
+  };
+  radius: string;
+  shadow: "none" | "sm" | "md" | "lg" | "xl";
+  density: "compact" | "comfortable" | "spacious";
+  chartPalette: string[];
+  isCustom?: boolean;
+  createdAt?: string;
+  updatedAt?: string;
+};

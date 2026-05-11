@@ -1,0 +1,224 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --font-sans: "Avenir Next", "Segoe UI", "Helvetica Neue", sans-serif;
+  --font-display: "Iowan Old Style", "Palatino Linotype", serif;
+  --app-background: #f8fafc;
+  --app-foreground: #0f172a;
+  --app-sidebar: #ffffff;
+  --app-sidebar-foreground: #1e293b;
+  --app-primary: #2563eb;
+  --app-primary-foreground: #ffffff;
+  --app-secondary: #eff6ff;
+  --app-secondary-foreground: #1d4ed8;
+  --app-accent: #dbeafe;
+  --app-accent-foreground: #1e40af;
+  --app-card: #ffffff;
+  --app-card-foreground: #0f172a;
+  --app-border: #e2e8f0;
+  --app-muted: #f1f5f9;
+  --app-muted-foreground: #64748b;
+  --app-success: #16a34a;
+  --app-warning: #f59e0b;
+  --app-danger: #dc2626;
+  --app-radius: 0.75rem;
+  --app-shadow: 0 12px 30px rgba(15, 23, 42, 0.08);
+  --app-density-scale: 1;
+  --app-chart-1: #2563eb;
+  --app-chart-2: #0ea5e9;
+  --app-chart-3: #22c55e;
+  --app-chart-4: #f59e0b;
+  --app-chart-5: #ef4444;
+  --app-chart-6: #8b5cf6;
+  --app-chart-7: #14b8a6;
+  --app-chart-8: #f97316;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  min-height: 100vh;
+  background:
+    radial-gradient(circle at top left, color-mix(in srgb, var(--app-primary) 16%, transparent), transparent 30%),
+    radial-gradient(circle at top right, color-mix(in srgb, var(--app-accent) 18%, transparent), transparent 26%),
+    linear-gradient(180deg, var(--app-background) 0%, color-mix(in srgb, var(--app-background) 92%, #ffffff) 100%);
+  color: var(--app-foreground);
+}
+
+::selection {
+  background: color-mix(in srgb, var(--app-primary) 22%, transparent);
+}
+
+@layer components {
+  .panel {
+    border: 1px solid var(--app-border);
+    border-radius: var(--app-radius);
+    background: color-mix(in srgb, var(--app-card) 88%, transparent);
+    color: var(--app-card-foreground);
+    box-shadow: var(--app-shadow);
+    backdrop-filter: blur(16px);
+  }
+
+  .subtle-grid {
+    background-image:
+      linear-gradient(to right, color-mix(in srgb, var(--app-border) 60%, transparent) 1px, transparent 1px),
+      linear-gradient(to bottom, color-mix(in srgb, var(--app-border) 60%, transparent) 1px, transparent 1px);
+    background-size: 22px 22px;
+  }
+
+  .themed-card {
+    border: 1px solid color-mix(in srgb, var(--app-border) 88%, transparent);
+    border-radius: calc(var(--app-radius) * 1.15);
+    background: color-mix(in srgb, var(--app-card) 94%, transparent);
+    color: var(--app-card-foreground);
+    box-shadow: var(--app-shadow);
+  }
+
+  .themed-muted-surface {
+    border: 1px solid color-mix(in srgb, var(--app-border) 75%, transparent);
+    border-radius: calc(var(--app-radius) * 1.05);
+    background: color-mix(in srgb, var(--app-muted) 86%, transparent);
+    color: var(--app-card-foreground);
+  }
+
+  .themed-field,
+  .themed-select,
+  .themed-textarea {
+    width: 100%;
+    border: 1px solid color-mix(in srgb, var(--app-border) 94%, transparent);
+    border-radius: calc(var(--app-radius) * 0.95);
+    background: color-mix(in srgb, var(--app-card) 96%, transparent);
+    color: var(--app-card-foreground);
+    outline: none;
+    transition: border-color 160ms ease, box-shadow 160ms ease, background-color 160ms ease;
+  }
+
+  .themed-field::placeholder,
+  .themed-select::placeholder,
+  .themed-textarea::placeholder {
+    color: color-mix(in srgb, var(--app-muted-foreground) 78%, transparent);
+  }
+
+  .themed-field:focus,
+  .themed-select:focus,
+  .themed-textarea:focus {
+    border-color: color-mix(in srgb, var(--app-primary) 62%, var(--app-border));
+    box-shadow: 0 0 0 3px color-mix(in srgb, var(--app-primary) 16%, transparent);
+  }
+
+  .themed-field:disabled,
+  .themed-select:disabled,
+  .themed-textarea:disabled {
+    cursor: not-allowed;
+    opacity: 0.65;
+  }
+
+  .themed-label {
+    color: var(--app-muted-foreground);
+  }
+
+  .themed-table {
+    width: 100%;
+    border-collapse: separate;
+    border-spacing: 0;
+    color: var(--app-card-foreground);
+  }
+
+  .themed-table thead tr {
+    background: color-mix(in srgb, var(--app-muted) 88%, transparent);
+  }
+
+  .themed-table th {
+    color: var(--app-muted-foreground);
+    font-weight: 600;
+  }
+
+  .themed-table td,
+  .themed-table th {
+    border-bottom: 1px solid color-mix(in srgb, var(--app-border) 86%, transparent);
+  }
+
+  .themed-table tbody tr:hover {
+    background: color-mix(in srgb, var(--app-muted) 45%, transparent);
+  }
+
+  .themed-overlay {
+    background: color-mix(in srgb, var(--app-foreground) 22%, transparent);
+    backdrop-filter: blur(2px);
+  }
+
+  .themed-modal {
+    border: 1px solid color-mix(in srgb, var(--app-border) 94%, transparent);
+    border-radius: calc(var(--app-radius) * 1.2);
+    background: color-mix(in srgb, var(--app-card) 98%, transparent);
+    color: var(--app-card-foreground);
+    box-shadow: var(--app-shadow);
+  }
+
+  .themed-range {
+    accent-color: var(--app-primary);
+  }
+
+  .themed-nav-link {
+    background: color-mix(in srgb, var(--app-sidebar-foreground) 6%, transparent);
+    color: color-mix(in srgb, var(--app-sidebar-foreground) 76%, transparent);
+  }
+
+  .themed-nav-link:hover {
+    background: color-mix(in srgb, var(--app-sidebar-foreground) 10%, transparent);
+    color: var(--app-sidebar-foreground);
+  }
+
+  .themed-nav-link-active {
+    background: var(--app-primary);
+    color: var(--app-primary-foreground);
+  }
+
+  .themed-section-link {
+    color: var(--app-muted-foreground);
+  }
+
+  .themed-section-link:hover {
+    background: var(--app-muted);
+    color: var(--app-card-foreground);
+  }
+
+  .themed-section-link-active {
+    background: var(--app-primary);
+    color: var(--app-primary-foreground);
+  }
+
+  .status-success {
+    border-color: color-mix(in srgb, var(--app-success) 25%, transparent);
+    background: color-mix(in srgb, var(--app-success) 12%, transparent);
+    color: var(--app-success);
+  }
+
+  .status-warning {
+    border-color: color-mix(in srgb, var(--app-warning) 28%, transparent);
+    background: color-mix(in srgb, var(--app-warning) 12%, transparent);
+    color: var(--app-warning);
+  }
+
+  .status-danger {
+    border-color: color-mix(in srgb, var(--app-danger) 26%, transparent);
+    background: color-mix(in srgb, var(--app-danger) 12%, transparent);
+    color: var(--app-danger);
+  }
+
+  .status-muted {
+    border-color: color-mix(in srgb, var(--app-border) 88%, transparent);
+    background: color-mix(in srgb, var(--app-muted) 90%, transparent);
+    color: var(--app-muted-foreground);
+  }
+
+  .status-primary {
+    border-color: color-mix(in srgb, var(--app-primary) 26%, transparent);
+    background: color-mix(in srgb, var(--app-primary) 12%, transparent);
+    color: var(--app-primary);
+  }
+}
