@@ -6,6 +6,10 @@ const STORE_NAME = "snapshots";
 const KEY = "latest";
 
 async function getDb() {
+  if (typeof window === "undefined") {
+    throw new Error("IndexedDB is only available in the browser.");
+  }
+
   return openDB(DB_NAME, 1, {
     upgrade(db) {
       if (!db.objectStoreNames.contains(STORE_NAME)) {
