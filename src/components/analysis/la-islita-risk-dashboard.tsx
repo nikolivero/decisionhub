@@ -620,9 +620,10 @@ export function LaIslitaRiskDashboard() {
                 <ReferenceLine y={0.62} stroke="color-mix(in srgb, var(--app-border) 80%, transparent)" strokeDasharray="4 4" />
                 <Scatter
                   data={base}
-                  shape={(props: { cx?: number; cy?: number; payload?: DerivedCell }) => {
+                  shape={(rawProps: unknown) => {
+                    const props = rawProps as { cx?: number; cy?: number; payload?: DerivedCell };
                     const cell = props.payload;
-                    if (!cell || props.cx === undefined || props.cy === undefined) return null;
+                    if (!cell || props.cx === undefined || props.cy === undefined) return <g />;
                     const active = cell.id === selected;
                     return (
                       <g onClick={() => setSelected(cell.id)} style={{ cursor: "pointer" }}>
